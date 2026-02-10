@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi San Valentín?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff7c2, #ffffff);
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 40px 30px;
+      text-align: center;
+      color: #444;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      margin-top: 15px;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ffd60a;
+      color: #6b4f00;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      background: #ffea61;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #ffffff;
+      color: #c9a400;
+      border: 2px solid #ffe066;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 1.4rem;
+      display: none;
+      animation: pop 0.6s ease;
+    }
+
+    .hearts span {
+      position: absolute;
+      bottom: -20px;
+      color: #ffd60a;
+      animation: floatUp 6s linear infinite;
+      font-size: 20px;
+    }
+
+    .yellow-glow {
+      box-shadow: 0 0 25px rgba(255,214,10,0.6);
+    }
+
+
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.8);
+      animation: floatUp 6s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+      .cat-img {
+      width: 140px;
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      animation: pop 1s ease;
+    }
+
+</style>
+</head>
+<body>
+
+  <div class="card yellow-glow">
+    <img src="https://i.pinimg.com/736x/cb/7c/c5/cb7cc507684a71616bb81cebc0971968.jpg" alt="Cute Cat" class="cat-img">>
+
+    <h1>💖 ¿Quieres ser mi San Valentín? </h1>
+    <p>te amo mil millones mi pum </p>.</p>
+
+    <div class="buttons">
+      <button id="yes">Shi</button>
+      <button id="no">oh ño🙈</button>
+    </div>
+
+    <div class="message" id="message">✨ Sabía que dirías que sí… ehhhhh</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const message = document.getElementById('message');
+    const hearts = document.getElementById('hearts');
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      createHearts();
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        hearts.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
